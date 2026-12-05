@@ -72,7 +72,7 @@ import {useDesignerStore, useIntegrationStore} from "@features/project/designer/
 import {DslPropertyFieldSelect} from "@features/project/designer/property/property/DslPropertyFieldSelect";
 import {MEDIA_TYPES} from "@features/project/designer/utils/MediaTypes";
 import {DslPropertyFieldSelectScrollable} from "@features/project/designer/property/property/DslPropertyFieldSelectScrollable";
-import {FieldSelectWithCreate} from "@shared/ui/FieldSelectWithCreate";
+import {FieldSelectOption, FieldSelectWithCreate} from "@shared/ui/FieldSelectWithCreate";
 import {FileReferenceDropdown} from "@features/project/designer/property/property/FileReferenceDropdown";
 
 const beanPrefix = "#bean:";
@@ -397,31 +397,38 @@ export function DslPropertyField(props: Props) {
         }).catch((reason: any) => console.error(reason))
     }
 
+    function isValidJavaClassName(name: string): boolean {
+        return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name);
+    }
+
     function getJavaTypeGeneratedInput(property: PropertyMeta, value: any) {
-        const selectOptions: SelectOptionProps[] = [];
+        const selectOptions: FieldSelectOption[] = [];
         const allBeansByJavaInterface = SpiBeanApi.findByInterfaceType(property.javaType);
         const allBeansJavaTypes: (string | undefined)[] = allBeansByJavaInterface.map(b => b.javaType).filter(b => b !== undefined) || [];
         if (beans) {
             selectOptions.push(...beans.filter(bean => allBeansJavaTypes.includes(bean.type.replace('#class:', ''))).map((bean) => {
-                return {value: beanPrefix + bean.name, children: bean.name, description: bean.name}
+                return {value: beanPrefix + bean.name, label: bean.name, description: bean.name}
             }));
             selectOptions.push(...SpiBeanApi.findByInterfaceTypeSimple(property.javaType).map((bean) => {
                     return {
-                        value: classPrefix + bean.javaType, children: bean.name, description: bean.description
+                        value: classPrefix + bean.javaType, label: bean.name ?? '', description: bean.description
                     }
                 })
             );
         }
         files?.filter(f => f.name.endsWith('.java')).forEach((f) => {
             const name = f.name.replace('.java', '');
-            selectOptions.push({value: name, children: name, description: 'Custom Java Class'})
+            selectOptions.push({value: name, label: name, description: 'Custom Java Class'})
         });
-        return <DslPropertyFieldSelect
+        return <FieldSelectWithCreate
             value={value?.toString()}
-            property={property}
-            selectOptions={selectOptions}
-            placeholder='Select bean'
-            onPropertyChange={(_, val) => propertyChanged(property.name, val)}
+            options={selectOptions}
+            createPrefix='Create class'
+            isValidNewValue={isValidJavaClassName}
+            placeholder='Select bean or type a new class name'
+            className={PropertyUtil.hasDslPropertyValueChanged(property, value) ? 'value-changed' : ''}
+            onSelectElement={val => propertyChanged(property.name, val)}
+            onClear={() => propertyChanged(property.name, undefined)}
             utilities={[
                 <Tooltip key={property?.name} position="bottom-end" content={"Open Java Class"}>
                     <Button icon={<PlusIcon/>} isDisabled={value === undefined || value?.length === 0} variant="plain"

@@ -30,8 +30,17 @@ import {
 } from '@patternfly/react-core';
 import {TimesIcon} from '@patternfly/react-icons';
 
+export interface FieldSelectOption {
+    value: string
+    label: string
+    description?: string
+}
+
 interface Props {
-    listOfValues: string[]
+    listOfValues?: string[]
+    options?: FieldSelectOption[]
+    isValidNewValue?: (value: string) => boolean
+    onClear?: () => void
     value?: string
     createPrefix?: string
     placeholder: string
@@ -42,7 +51,7 @@ interface Props {
 
 export function FieldSelectWithCreate(props: Props) {
 
-    const {listOfValues, value, placeholder, onSelectElement, createPrefix, utilities, className} = props;
+    const {listOfValues, options, isValidNewValue, onClear, value, placeholder, onSelectElement, createPrefix, utilities, className} = props;
 
     const [isOpen, setIsOpen] = React.useState(false);
     const [selected, setSelected] = React.useState<string>(value || '');
@@ -53,11 +62,26 @@ export function FieldSelectWithCreate(props: Props) {
     const [activeItem, setActiveItem] = React.useState<string | undefined>(undefined);
     const textInputRef = useRef<HTMLInputElement>(null);
 
-    function getPropValues() {
-        return listOfValues.map((val: string) => {
+    function getPropValues(): SelectOptionProps[] {
+        if (options) {
+            return options.map((o: FieldSelectOption) => {
+                return {value: o.value, label: o.label, children: o.label, description: o.description}
+            });
+        }
+        return (listOfValues ?? []).map((val: string) => {
             return {value: val, label: val, children: val}
         });
     }
+
+    function getCreateOption(newValue: string): SelectOptionProps {
+        if (isValidNewValue && !isValidNewValue(newValue)) {
+            return {isDisabled: true, children: `"${newValue}" is not a valid name`, value: newValue};
+        }
+        return {isDisabled: false, children: `${createPrefix ?? "Create"} "${newValue}"`, value: newValue};
+    }
+
+    // Refresh the list when the available values change, e.g. after a new file is created
+    const optionsKey = JSON.stringify(options ?? listOfValues ?? []);
 
     React.useEffect(() => {
         setSelected(value || '');
@@ -77,13 +101,9 @@ export function FieldSelectWithCreate(props: Props) {
 
             // When no options are found after filtering, display 'No results found'
             if (!newSelectOptions.length) {
-                newSelectOptions = [
-                    {isDisabled: false, children: `${createPrefix ?? "Create"} "${filterValue}"`, value: filterValue}
-                ];
+                newSelectOptions = [getCreateOption(filterValue)];
             } else if (getPropValues().findIndex((menuItem) => menuItem.children === filterValue) === -1) {
-                newSelectOptions.unshift(
-                    {isDisabled: false, children: `${createPrefix ?? "Create"} "${filterValue}"`, value: filterValue}
-                )
+                newSelectOptions.unshift(getCreateOption(filterValue))
             }
 
             // Open the menu when the input value changes and the new value is not empty
@@ -95,7 +115,7 @@ export function FieldSelectWithCreate(props: Props) {
         setSelectOptions(newSelectOptions);
         setActiveItem(undefined);
         setFocusedItemIndex(undefined);
-    }, [filterValue]);
+    }, [filterValue, optionsKey]);
 
     const onToggleClick = () => {
         setIsOpen(!isOpen);
@@ -109,9 +129,9 @@ export function FieldSelectWithCreate(props: Props) {
         if (value && value !== 'no results') {
             setInputValue(value as string);
             setFilterValue('');
-            const text = getPropValues().filter(v => v.value === value).at(0)?.label;
-            setSelected(text || value.toString());
-            setInputValue(text || value.toString());
+            // show the stored value, as it is after the field is reloaded
+            setSelected(value.toString());
+            setInputValue(value.toString());
         }
         setIsOpen(false);
         setFocusedItemIndex(undefined);
@@ -161,7 +181,7 @@ export function FieldSelectWithCreate(props: Props) {
         switch (event.key) {
             // Select the first available option
             case 'Enter':
-                if (isOpen && focusedItem.value !== 'no results') {
+                if (isOpen && focusedItem && focusedItem.value !== 'no results') {
                     setInputValue(String(focusedItem.value));
                     setFilterValue('');
                     setSelected(String(focusedItem.value));
@@ -212,6 +232,7 @@ export function FieldSelectWithCreate(props: Props) {
                                     setSelected('');
                                     setInputValue('');
                                     setFilterValue('');
+                                    onClear?.();
                                     textInputRef?.current?.focus();
                                 }}
                                 aria-label="Clear input value"
