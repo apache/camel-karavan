@@ -150,16 +150,6 @@ public class ContainerResource {
     }
 
     @GET
-    @Path("/{env}")
-    @Authenticated
-    @Produces(MediaType.APPLICATION_JSON)
-    public List<PodContainerStatus> getContainerStatusesByEnv(@PathParam("env") String env) throws Exception {
-        return karavanCache.getPodContainerStatusesByProject(env).stream()
-                .sorted(Comparator.comparing(PodContainerStatus::getProjectId))
-                .collect(Collectors.toList());
-    }
-
-    @GET
     @Path("/{projectId}")
     @Authenticated
     @Produces(MediaType.APPLICATION_JSON)
