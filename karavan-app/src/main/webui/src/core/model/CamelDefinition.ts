@@ -2488,6 +2488,7 @@ export class JaxbDataFormat extends CamelElement {
     fragment?: boolean;
     partClass?: string;
     partNamespace?: string;
+    allowPartClassFromHeader?: boolean;
     namespacePrefix?: string;
     xmlStreamWriterWrapper?: string;
     schemaLocation?: string;

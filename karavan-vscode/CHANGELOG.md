@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.22.3
+0. Camel 4.22.3
+
 ## 4.22.2
 0. Camel 4.22.2
 1. Fix designer stuck on loading when built-in Kamelets are missing

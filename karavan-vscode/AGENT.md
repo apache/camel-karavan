@@ -2,7 +2,7 @@
 
 Operating guide for an AI agent working on the **Karavan VS Code extension**.
 Everything below was verified against the code in this checkout at extension version
-**4.22.2**. Paths are relative to `karavan-vscode/` unless stated otherwise.
+**4.22.3**. Paths are relative to `karavan-vscode/` unless stated otherwise.
 
 ---
 
@@ -289,7 +289,7 @@ patches `TAG:` in the workflows. `CHANGELOG.md` is maintained by hand.
 
 Current state: `package.json` version, the `camel.version` default, the
 `camel.jbang.version` application-properties default, and `CHANGELOG.md`'s newest entry are
-all **4.22.2**. When bumping, update all four — `change_version.sh` does not touch the
+all **4.22.3**. When bumping, update all four — `change_version.sh` does not touch the
 `package.json` defaults or the changelog.
 
 ---

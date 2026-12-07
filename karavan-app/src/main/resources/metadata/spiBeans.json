@@ -10,7 +10,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-support",
-    "version" : "4.22.2"
+    "version" : "4.22.3"
   }
 }
 ,
@@ -25,7 +25,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-caffeine",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "useRecovery" : {
         "index" : 0,
@@ -107,7 +107,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-caffeine",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheName" : {
         "index" : 0,
@@ -137,7 +137,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-cassandraql",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "sessionHolder" : {
         "index" : 0,
@@ -332,7 +332,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-cassandraql",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "session" : {
         "index" : 0,
@@ -437,7 +437,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-consul",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "id" : {
         "index" : 0,
@@ -662,7 +662,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-quartz",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "routeStartTime" : {
         "index" : 0,
@@ -754,7 +754,7 @@
     "deprecated" : true,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-support",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "inFilter" : {
         "index" : 0,
@@ -851,7 +851,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-base-engine",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "maxSeconds" : {
         "index" : 0,
@@ -906,7 +906,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-base-engine",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "fromRouteId" : {
         "index" : 0,
@@ -973,7 +973,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-ehcache",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheName" : {
         "index" : 0,
@@ -1067,7 +1067,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-ehcache",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheName" : {
         "index" : 0,
@@ -1097,7 +1097,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-elasticsearch",
-    "version" : "4.22.2"
+    "version" : "4.22.3"
   }
 }
 ,
@@ -1112,7 +1112,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-support",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheSize" : {
         "index" : 0,
@@ -1180,7 +1180,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-file",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "root" : {
         "index" : 0,
@@ -1316,7 +1316,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-core-processor",
-    "version" : "4.22.2"
+    "version" : "4.22.3"
   }
 }
 ,
@@ -1331,7 +1331,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-core-processor",
-    "version" : "4.22.2"
+    "version" : "4.22.3"
   }
 }
 ,
@@ -1346,7 +1346,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-core-processor",
-    "version" : "4.22.2"
+    "version" : "4.22.3"
   }
 }
 ,
@@ -1361,7 +1361,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-hazelcast",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "mapName" : {
         "index" : 0,
@@ -1492,7 +1492,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-hazelcast",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "repositoryName" : {
         "index" : 0,
@@ -1534,7 +1534,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-infinispan-embedded",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheName" : {
         "index" : 0,
@@ -1640,7 +1640,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-infinispan-embedded",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "id" : {
         "index" : 0,
@@ -1747,7 +1747,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-infinispan-embedded",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheName" : {
         "index" : 0,
@@ -1788,7 +1788,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-infinispan",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheName" : {
         "index" : 0,
@@ -1894,7 +1894,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-infinispan",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "id" : {
         "index" : 0,
@@ -2105,7 +2105,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-infinispan",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheName" : {
         "index" : 0,
@@ -2146,7 +2146,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-jcache",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "configuration" : {
         "index" : 0,
@@ -2201,7 +2201,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-jcache",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "configuration" : {
         "index" : 0,
@@ -2230,7 +2230,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-jgroups-raft",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "id" : {
         "index" : 0,
@@ -2298,7 +2298,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-sql",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "dataSource" : {
         "index" : 0,
@@ -2479,7 +2479,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-sql",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "tableName" : {
         "index" : 0,
@@ -2636,7 +2636,7 @@
     "deprecated" : true,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-kafka",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "topic" : {
         "index" : 0,
@@ -2727,7 +2727,7 @@
     "deprecated" : true,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-kubernetes",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "masterUrl" : {
         "index" : 0,
@@ -2921,7 +2921,7 @@
     "deprecated" : true,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-leveldb",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "persistentFileName" : {
         "index" : 0,
@@ -3078,7 +3078,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-http",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "loggingLevel" : {
         "index" : 0,
@@ -3252,7 +3252,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-core-processor",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "optimisticLocking" : {
         "index" : 0,
@@ -3281,7 +3281,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-support",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "cacheSize" : {
         "index" : 0,
@@ -3311,7 +3311,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-mongodb",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "mongoClient" : {
         "index" : 0,
@@ -3364,7 +3364,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-opensearch",
-    "version" : "4.22.2"
+    "version" : "4.22.3"
   }
 }
 ,
@@ -3379,7 +3379,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-redis",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "redisson" : {
         "index" : 0,
@@ -3507,6 +3507,33 @@
         "secret" : false,
         "security" : "insecure:serialization",
         "description" : "Whether headers on the Exchange that are Java objects and Serializable should be included and saved to the repository"
+      },
+      "deserializationFilter" : {
+        "index" : 10,
+        "kind" : "property",
+        "displayName" : "Deserialization Filter",
+        "label" : "advanced,security",
+        "required" : false,
+        "type" : "string",
+        "javaType" : "java.lang.String",
+        "deprecated" : false,
+        "autowired" : false,
+        "secret" : false,
+        "description" : "Sets an ObjectInputFilter pattern (jdk.serialFilter syntax) applied when deserializing the exchanges read back from Redis. When not set, the JVM-wide jdk.serialFilter is used if present; otherwise a conservative default filter denying java.net.* and otherwise allowing java.*, javax.* and org.apache.camel.* packages is applied. Widen this pattern when the message bodies or headers stored in the repository are instances of your own classes."
+      },
+      "codec" : {
+        "index" : 11,
+        "kind" : "property",
+        "displayName" : "Codec",
+        "label" : "advanced,security",
+        "required" : false,
+        "type" : "object",
+        "javaType" : "org.redisson.client.codec.Codec",
+        "deprecated" : false,
+        "autowired" : false,
+        "secret" : false,
+        "security" : "insecure:serialization",
+        "description" : "The Redisson codec of the Redis hashes of the repository, in place of the Java serialization read through the deserialization filter. When set, the codec encodes and decodes the exchanges, and the deserializationFilter option does not apply. For example, a org.redisson.codec.Kryo5Codec reads the exchanges stored by Camel 4.22.2 or older, which used the default codec of the Redisson client."
       }
     }
   }
@@ -3523,7 +3550,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-quartz",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "routeStartRepeatCount" : {
         "index" : 0,
@@ -3653,7 +3680,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-spring",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "manager" : {
         "index" : 0,
@@ -3694,7 +3721,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-spring-redis",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "repositoryName" : {
         "index" : 0,
@@ -3748,7 +3775,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-core-processor",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "delimiter" : {
         "index" : 0,
@@ -3777,7 +3804,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-tarfile",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "filePrefix" : {
         "index" : 0,
@@ -3858,7 +3885,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-support",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "failureThreshold" : {
         "index" : 0,
@@ -3964,7 +3991,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-support",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "scope" : {
         "index" : 0,
@@ -4035,7 +4062,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-core-processor",
-    "version" : "4.22.2"
+    "version" : "4.22.3"
   }
 }
 ,
@@ -4050,7 +4077,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-core-processor",
-    "version" : "4.22.2"
+    "version" : "4.22.3"
   }
 }
 ,
@@ -4065,7 +4092,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-xslt",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "xslFile" : {
         "index" : 0,
@@ -4134,7 +4161,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-xslt-saxon",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "xslFile" : {
         "index" : 0,
@@ -4203,7 +4230,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-zipfile",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "filePrefix" : {
         "index" : 0,
@@ -4311,7 +4338,7 @@
     "deprecated" : false,
     "groupId" : "org.apache.camel",
     "artifactId" : "camel-zookeeper",
-    "version" : "4.22.2",
+    "version" : "4.22.3",
     "properties" : {
       "nodes" : {
         "index" : 0,

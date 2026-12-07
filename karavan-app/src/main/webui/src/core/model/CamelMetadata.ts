@@ -186,7 +186,7 @@ export const CamelDataFormatMetadata: ElementMeta[] = [
     new ElementMeta('avro', 'AvroDataFormat', 'Avro', "Serialize and deserialize messages using Apache Avro binary data format", 'dataformat,transformation', [
         new PropertyMeta('id', 'Id', "The id of this node", 'string', '', '', false, false, false, false, '', ''),
         new PropertyMeta('instanceClassName', 'Instance Class Name', "Class name to use for marshal and unmarshalling.", 'string', '', '', false, false, false, false, '', ''),
-        new PropertyMeta('library', 'Library', "Which Avro library to use.", 'string', 'ApacheAvro, Jackson', 'avroJackson', false, false, false, false, '', ''),
+        new PropertyMeta('library', 'Library', "Which Avro library to use.", 'string', 'ApacheAvro, Jackson', 'Jackson', false, false, false, false, '', ''),
         new PropertyMeta('objectMapper', 'Object Mapper', "Lookup and use the existing ObjectMapper with the given id when using Jackson.", 'string', '', '', false, false, false, false, 'advanced', ''),
         new PropertyMeta('useDefaultObjectMapper', 'Use Default Object Mapper', "Whether to lookup and use default Jackson ObjectMapper from the registry.", 'boolean', '', 'true', false, false, false, false, '', ''),
         new PropertyMeta('unmarshalType', 'Unmarshal Type', "Class name of the java type to use when unmarshalling.", 'string', '', '', false, false, false, false, '', ''),
@@ -507,6 +507,7 @@ export const CamelDataFormatMetadata: ElementMeta[] = [
         new PropertyMeta('fragment', 'Fragment', "To turn on marshalling XML fragment trees. This is useful when generated code does not have XmlRootElement annotation and you need to unmarshall only part of the tree.", 'boolean', '', 'false', false, false, false, false, 'advanced', ''),
         new PropertyMeta('partClass', 'Part Class', "Name of class used for fragment parsing.", 'string', '', '', false, false, false, false, 'advanced', ''),
         new PropertyMeta('partNamespace', 'Part Namespace', "XML namespace to use for fragment parsing.", 'string', '', '', false, false, false, false, 'advanced', ''),
+        new PropertyMeta('allowPartClassFromHeader', 'Allow Part Class From Header', "Whether the CamelJaxbPartClass and CamelJaxbPartNamespace headers are used, when set, instead of the partClass and partNamespace options when marshalling and unmarshalling. Enable it only when the route sets these headers itself, not on routes that receive them from external systems.", 'boolean', '', 'false', false, false, false, false, 'advanced', ''),
         new PropertyMeta('namespacePrefix', 'Namespace Prefix', "When marshalling using JAXB or SOAP then the JAXB implementation will automatically assign namespace prefixes, such as ns2, ns3, ns4 etc. To control this mapping, Camel allows you to refer to a map which contains the desired mapping.", 'string', '', '', false, false, false, false, 'advanced', ''),
         new PropertyMeta('xmlStreamWriterWrapper', 'Xml Stream Writer Wrapper', "To use a custom xml stream writer.", 'string', '', '', false, false, false, false, 'advanced', ''),
         new PropertyMeta('schemaLocation', 'Schema Location', "To define the location of the schema.", 'string', '', '', false, false, false, false, '', ''),

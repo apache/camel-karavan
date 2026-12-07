@@ -75,7 +75,7 @@ Leave it empty to omit `-Dcamel.jbang.version` and let Camel JBang select its de
 
 * Run using CLI
     ```shell
-    jbang -Dcamel.jbang.version=4.22.2 camel@apache/camel run $INTEGRATION.yaml --max-messages=10 --logging-level=info
+    jbang -Dcamel.jbang.version=4.22.3 camel@apache/camel run $INTEGRATION.yaml --max-messages=10 --logging-level=info
     ```
 
 ## Export integration to Maven project
@@ -85,7 +85,7 @@ Leave it empty to omit `-Dcamel.jbang.version` and let Camel JBang select its de
 
 * Export using CLI
     ```shell
-    jbang -Dcamel.jbang.version=4.22.2 camel@apache/camel export --directory=export
+    jbang -Dcamel.jbang.version=4.22.3 camel@apache/camel export --directory=export
     ```
 
 # Issues
