@@ -75,7 +75,7 @@ public class AuthService {
         var user = karavanCache.getUser(username);
         var pwd = karavanCache.getPassword(username);
         String message = null;
-        if (user != null && pwd != null) {
+        if (user != null && pwd != null && !isDisabled(user)) {
             pwd.setLastAttempt(System.currentTimeMillis());
             var lockedUntil = pwd.lockedUntil;
             var matched = BcryptUtil.matches(password, pwd.pwdHash);
@@ -99,6 +99,13 @@ public class AuthService {
         } else {
             throw new RuntimeException("Incorrect Username and/or Password!");
         }
+    }
+
+    /**
+     * An inactive or deleted user has no access at all: no login, no session, no API token.
+     */
+    public static boolean isDisabled(AccessUser user) {
+        return user.getStatus() == AccessUser.UserStatus.INACTIVE || user.getStatus() == AccessUser.UserStatus.DELETED;
     }
 
     public void changePassword(String username, String password, boolean admin) {

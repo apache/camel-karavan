@@ -177,9 +177,16 @@ public class AccessResource extends AbstractApiResource {
     @RolesAllowed({ROLE_ADMIN})
     @Path("/users/{status}")
     public Response setUserStatus(AccessUser user, @PathParam("status") String status) {
-        user.setStatus(AccessUser.UserStatus.valueOf(status));
-        karavanCache.saveUser(user, true);
-        return Response.ok().entity(user).build();
+        var currentUser = user != null ? karavanCache.getUser(user.username) : null;
+        if (currentUser == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+        currentUser.setStatus(AccessUser.UserStatus.valueOf(status));
+        karavanCache.saveUser(currentUser, true);
+        if (AuthService.isDisabled(currentUser)) {
+            karavanCache.deleteAccessSessionByUsername(currentUser.username);
+        }
+        return Response.ok().entity(currentUser).build();
     }
 
     @DELETE
@@ -191,6 +198,7 @@ public class AccessResource extends AbstractApiResource {
             var user = karavanCache.getUser(username);
             user.setStatus(AccessUser.UserStatus.DELETED);
             karavanCache.saveUser(user, true);
+            karavanCache.deleteAccessSessionByUsername(username);
             return Response.accepted().build();
         } catch (Exception e) {
             return Response.notModified().build();

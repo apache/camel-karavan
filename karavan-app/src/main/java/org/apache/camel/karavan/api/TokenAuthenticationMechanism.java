@@ -13,6 +13,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.apache.camel.karavan.cache.AccessToken;
 import org.apache.camel.karavan.cache.KaravanCache;
+import org.apache.camel.karavan.service.AuthService;
 import org.jboss.logging.Logger;
 
 import java.util.Set;
@@ -57,7 +58,14 @@ public class TokenAuthenticationMechanism implements HttpAuthenticationMechanism
                 return Uni.createFrom().item(QuarkusSecurityIdentity.builder().setAnonymous(true).build());
             }
 
-            // 4. Build the identity and pass the scopes down the request chain
+            // 4. The token works only while its owner exists and is active
+            var owner = metadata.ownerName() != null ? karavanCache.getUser(metadata.ownerName()) : null;
+            if (owner == null || AuthService.isDisabled(owner)) {
+                LOGGER.warn("SECURITY: API Token of a missing or disabled user attempted.");
+                return Uni.createFrom().item(QuarkusSecurityIdentity.builder().setAnonymous(true).build());
+            }
+
+            // 5. Build the identity and pass the scopes down the request chain
             QuarkusSecurityIdentity.Builder builder = QuarkusSecurityIdentity.builder()
                     .setPrincipal(metadata::ownerName)
                     .addRole(ROLE_SERVICE_ACCOUNT)
