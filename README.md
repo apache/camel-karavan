@@ -39,7 +39,7 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/topology-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="images/topology.png">
-    <img src="images/topology.png" alt="Topology" />
+    <img src="images/topology.png" alt="Topology" width="70%" />
   </picture>
 </p>
 
@@ -48,7 +48,7 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/designer-routes-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="images/designer-routes.png">
-    <img src="images/designer-routes.png" alt="Routes" />
+    <img src="images/designer-routes.png" alt="Routes" width="70%" />
   </picture>
 </p>
 
@@ -57,7 +57,7 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/designer-rest-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="images/designer-rest.png">
-    <img src="images/designer-rest.png" alt="REST" />
+    <img src="images/designer-rest.png" alt="REST" width="70%" />
   </picture>
 </p>
 
@@ -75,7 +75,7 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/karavan-dashboard-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="images/karavan-dashboard.png">
-    <img src="images/karavan-dashboard.png" alt="Developer Dashboard" />
+    <img src="images/karavan-dashboard.png" alt="Developer Dashboard" width="70%" />
   </picture>
 </p>
 
