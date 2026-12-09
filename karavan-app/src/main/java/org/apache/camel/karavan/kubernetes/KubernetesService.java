@@ -658,11 +658,6 @@ public class KubernetesService {
         return null;
     }
 
-    /**
-     * Contents of the `kubernetes.io/dockerconfigjson` pull secrets available to Talisman: the ones
-     * referenced by this pod and its ServiceAccount, the builder secret, and any other docker config
-     * secret of the namespace as a fallback. Legacy `.dockercfg` payloads are wrapped in `auths`.
-     */
     public List<String> getDockerConfigJsons() {
         List<String> result = new ArrayList<>();
         try (KubernetesClient client = kubernetesClient()) {

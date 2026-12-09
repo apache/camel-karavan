@@ -58,7 +58,6 @@ public class RegistryService {
             registryUsername = kubernetesService.getKaravanSecret("image-registry-username");
             registryPassword = kubernetesService.getKaravanSecret("image-registry-password");
             if (registryUsername == null || registryUsername.isBlank()) {
-                // Zero-config: reuse the image pull secret of the Talisman pod/ServiceAccount
                 String[] credentials = getCredentialsFromPullSecrets(registryUrl);
                 if (credentials != null) {
                     registryUsername = credentials[0];
@@ -81,10 +80,6 @@ public class RegistryService {
         return registryUrl;
     }
 
-    /**
-     * Resolves `username/password` for the registry host from the `kubernetes.io/dockerconfigjson`
-     * pull secrets available to Talisman, so the registry does not have to be configured twice.
-     */
     private String[] getCredentialsFromPullSecrets(String registry) {
         String host = normalizeRegistryHost(registry);
         for (String dockerConfig : kubernetesService.getDockerConfigJsons()) {
