@@ -1,20 +1,34 @@
-![Build](https://img.shields.io/badge/Build_with-Fun-orange.svg?style=for-the-badge)
-![Camel](https://img.shields.io/badge/-Camel-orange.svg?style=for-the-badge&)
-![Java](https://img.shields.io/badge/-Java-orange.svg?style=for-the-badge&logo=java)
-![Quarkus](https://img.shields.io/badge/-Quarkus-orange.svg?style=for-the-badge&logo=quarkus)
-![React](https://img.shields.io/badge/-React-orange.svg?style=for-the-badge&logo=react)
-![Typescript](https://img.shields.io/badge/-Typescript-orange.svg?style=for-the-badge&logo=typescript)
-![License](https://img.shields.io/badge/License-Apache-orange.svg?style=for-the-badge&logo=apache)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/karavan-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="images/karavan-logo-light.svg">
+    <img src="images/karavan-logo-light.svg" alt="Apache Camel Karavan" height="90" />
+  </picture>
+</p>
 
-<h1 align="center" style="border-bottom: none">
-    Apache Camel Karavan
-</h1>
+<h3 align="center">Low-code integration platform for Apache Camel</h3>
 
-**Apache Camel Karavan** is a **Low-Code Data Integration Platform** 
+<p align="center">
+  <a href="https://github.com/apache/camel-karavan/releases"><img src="https://img.shields.io/github/v/release/apache/camel-karavan?style=flat-square&color=orange&label=release" alt="Release" /></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/github/license/apache/camel-karavan?style=flat-square&color=orange" alt="License" /></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=camel-karavan.karavan"><img src="https://img.shields.io/visual-studio-marketplace/i/camel-karavan.karavan?style=flat-square&color=orange&label=VS%20Code%20installs" alt="VS Code installs" /></a>
+  <a href="https://github.com/apache/camel-karavan/discussions"><img src="https://img.shields.io/github/discussions/apache/camel-karavan?style=flat-square&color=orange" alt="Discussions" /></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#documentation">Docs</a> ·
+  <a href="#local">VS Code</a> ·
+  <a href="#feedback">Community</a>
+</p>
+
+**Apache Camel Karavan** is a **Low-Code Data Integration Platform**.
 It simplifies the Apache Camel experience by visually designing and rapidly deploying integration microservices.
 
-* Full power of Apache Camel through Visual Tool
-* From Low-code use-cases to Pro-code projects
+* The full power of Apache Camel through a visual tool
+* From low-code use cases to pro-code projects
 * Powered by 15+ years of Community Intelligence
 
 <p align="center">
@@ -24,6 +38,18 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
     <img src="images/karavan-hero.png" alt="Apache Camel Karavan" />
   </picture>
 </p>
+
+## Quick start
+
+Run Karavan with Postgres and a local image registry on Docker (Docker Engine 24+):
+
+```bash
+curl -LO https://raw.githubusercontent.com/apache/camel-karavan/main/docs/install/karavan-docker/docker-compose.yaml
+# set KARAVAN_* in docker-compose.yaml
+docker compose up
+```
+
+Open http://localhost:8080 and sign in as `admin`. Kubernetes and more options: [Documentation](#documentation).
 
 ## Features
 
@@ -63,7 +89,6 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
 
 ### Deployer
 * Simple shell scripts for build and deploy
-* Configuration 
 * Predefined customizable scripts for different platforms
 
 ### Developer Dashboard
@@ -89,15 +114,35 @@ Apache Camel Karavan components:
 4. **Git repository** stores all essential project files, including integration YAML configurations, application.properties, container configurations, deployment resources, and templates. It is considered the source of truth for the applications.
 5. An **Image Registry** is used by the Apache Camel Karavan to store container images that are generated during the build process.
 
-<p align="center">
-  <img src="images/architecture.png"  alt="architecture" />
-</p>
+```mermaid
+flowchart LR
+    ui[Karavan UI] --> app[Karavan app]
+    subgraph runtime ["Docker | Kubernetes"]
+        app --> build[Build container]
+        build --> int[[Integration microservices]]
+        app --> int
+    end
+    app --> git[(Git)]
+    build --> git
+    build --> registry[(Image registry)]
+    int --> db[(DB)]
+    int --> s1[System 1]
+    int --> s2([System 2])
+
+    classDef karavan fill:#e07f33,stroke:#e07f33,color:#fff
+    classDef store fill:none,stroke:#e07f33,color:#e07f33
+    class ui,app,build,int karavan
+    classDef ext fill:none,stroke:#999
+    class git,registry store
+    class db,s1,s2 ext
+    style runtime fill:none,stroke:#999,stroke-dasharray:4 4
+```
 
 
 ## Local
-Karavan provides VS Code extension for local developer experience
+Karavan provides a VS Code extension for local development
 * Design, code and run integrations on your laptop or PC 
-* Deploy to Kubernetes or Openshift
+* Deploy to Kubernetes or OpenShift
 * Download from [Marketplace](https://marketplace.visualstudio.com/items?itemName=camel-karavan.karavan) or [Open VSX Registry](https://open-vsx.org/extension/camel-karavan/karavan)
 
 ## Documentation
@@ -105,7 +150,7 @@ Karavan provides VS Code extension for local developer experience
 ### How to install on
 * [Docker](docs/WEB_DOCKER.md)
 * [Kubernetes](docs/WEB_KUBERNETES.md)
-* [Openshift](docs/WEB_OPENSHIFT.md)
+* [OpenShift](docs/WEB_OPENSHIFT.md)
 
 ### Developer guide
 * [How to build](docs/DEV.md)
