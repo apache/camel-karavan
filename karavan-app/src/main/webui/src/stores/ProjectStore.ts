@@ -169,7 +169,7 @@ export const useProjectsStore = createWithEqualityFn<ProjectsState>((set, get) =
 
 
 export const ProjectMenus = ['topology', 'source', 'build', 'containers'] as const;
-export const ProjectRuntimeMenus = ['log'] as const;
+export const ProjectRuntimeMenus = ['log', 'trace'] as const;
 export type ProjectMenu = typeof ProjectMenus[number];
 export type ProjectRuntimeMenu = typeof ProjectRuntimeMenus[number];
 
