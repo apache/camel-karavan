@@ -15,10 +15,14 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
 
 * Full power of Apache Camel through Visual Tool
 * From Low-code use-cases to Pro-code projects
-* Powered by 10+ years of Community Intelligence
+* Powered by 15+ years of Community Intelligence
 
 <p align="center">
-  <img src="images/karavan-clouds.png"  alt="Apache Camel Karavan" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/karavan-hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="images/karavan-hero.png">
+    <img src="images/karavan-hero.png" alt="Apache Camel Karavan" />
+  </picture>
 </p>
 
 ## Features
@@ -32,17 +36,29 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
 
 #### Topology view
 <p align="center">
-  <img src="images/topology.png"  alt="Topology" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/topology-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="images/topology.png">
+    <img src="images/topology.png" alt="Topology" />
+  </picture>
 </p>
 
 #### Route designer
 <p align="center">
-  <img src="images/designer-routes.png"  alt="Routes" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/designer-routes-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="images/designer-routes.png">
+    <img src="images/designer-routes.png" alt="Routes" />
+  </picture>
 </p>
 
 #### REST API designer
 <p align="center">
-  <img src="images/designer-rest.png"  alt="REST" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/designer-rest-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="images/designer-rest.png">
+    <img src="images/designer-rest.png" alt="REST" />
+  </picture>
 </p>
 
 ### Deployer
@@ -56,7 +72,11 @@ It simplifies the Apache Camel experience by visually designing and rapidly depl
 * Tracing Exchange Data 
 
 <p align="center">
-  <img src="images/karavan-dashboard.png"  alt="karavan-dashboard" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/karavan-dashboard-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="images/karavan-dashboard.png">
+    <img src="images/karavan-dashboard.png" alt="Developer Dashboard" />
+  </picture>
 </p>
 
 ## Architecture
