@@ -21,7 +21,7 @@ export const AccessPage = () => {
     const userMenus: (string | number)[] = ['profile'];
     const {
         showUserModal, setShowUserModal, setFilter, filter, setCurrentUser, showRoleModal,
-        setShowRoleModal, showPasswordModal, showTokenModal, setShowTokenModal, refreshAccess
+        setShowRoleModal, showPasswordModal, refreshAccess
     } = useAccessStore();
     const [activeItem, setActiveItem] = useState<string | number>(userMenus.at(0)!);
 
@@ -60,7 +60,7 @@ export const AccessPage = () => {
     }
 
     function tools() {
-        const showAddButton = ["users", "roles", "tokens"].includes(activeItem?.toString())
+        const showAddButton = ["users", "roles"].includes(activeItem?.toString())
         return (<div className="project-files-toolbar" style={{justifyContent: "flex-end"}}>
             <Button icon={<SyncAltIcon/>}
                     variant={"link"}
@@ -76,8 +76,6 @@ export const AccessPage = () => {
                                 setShowUserModal(true)
                             } else if (activeItem === "roles") {
                                 setShowRoleModal(true)
-                            } else if (activeItem === "tokens") {
-                                setShowTokenModal(true)
                             }
                         }}
                 >Add</Button>

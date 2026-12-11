@@ -21,12 +21,9 @@ import io.vertx.core.http.Cookie;
 import io.vertx.core.http.HttpServerRequest;
 import io.vertx.ext.web.RoutingContext;
 import org.apache.camel.karavan.cache.AccessSession;
-import org.apache.camel.karavan.cache.AccessToken;
 import org.apache.camel.karavan.cache.AccessUser;
 import org.apache.camel.karavan.cache.KaravanCache;
 import org.apache.camel.karavan.cache.ProjectFolder;
-import org.apache.commons.codec.digest.DigestUtils;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullSource;
@@ -48,11 +45,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class DisabledUserAuthTest {
 
     private static final String SESSION_ID = "session-1";
-    private static final String RAW_TOKEN = "tal_raw-token";
 
     private final Map<String, AccessUser> users = new HashMap<>();
     private final Map<String, AccessSession> sessions = new HashMap<>();
-    private final Map<String, AccessToken> tokens = new HashMap<>();
     private final Set<String> deletedSessions = new HashSet<>();
 
     private final KaravanCache cache = new KaravanCache() {
@@ -73,11 +68,6 @@ public class DisabledUserAuthTest {
         }
 
         @Override
-        public AccessToken getToken(String hashedToken) {
-            return tokens.get(hashedToken);
-        }
-
-        @Override
         public ProjectFolder getProject(String projectId) {
             return null;
         }
@@ -92,12 +82,6 @@ public class DisabledUserAuthTest {
         mechanism.authStrategy = "session";
         mechanism.karavanCache = cache;
         return mechanism.authenticate(context(Map.of(), Cookie.cookie("sessionId", SESSION_ID)), null).await().indefinitely();
-    }
-
-    private SecurityIdentity tokenIdentity() {
-        var mechanism = new TokenAuthenticationMechanism();
-        mechanism.karavanCache = cache;
-        return mechanism.authenticate(context(Map.of("Authorization", "Bearer " + RAW_TOKEN), null), null).await().indefinitely();
     }
 
     private static RoutingContext context(Map<String, String> headers, Cookie cookie) {
@@ -116,11 +100,6 @@ public class DisabledUserAuthTest {
 
     private void session(String username) {
         sessions.put(SESSION_ID, new AccessSession(SESSION_ID, username, "csrf", System.currentTimeMillis(), Instant.now().plus(1, ChronoUnit.HOURS)));
-    }
-
-    private void token(String owner) {
-        var hashed = DigestUtils.sha256Hex(RAW_TOKEN);
-        tokens.put(hashed, new AccessToken(hashed, owner, "client", Set.of("*"), Instant.now(), Instant.now().plus(1, ChronoUnit.DAYS)));
     }
 
     @ParameterizedTest
@@ -142,36 +121,5 @@ public class DisabledUserAuthTest {
         session("alice");
         assertTrue(sessionIdentity().isAnonymous());
         assertTrue(deletedSessions.contains(SESSION_ID));
-    }
-
-    @ParameterizedTest
-    @NullSource
-    @EnumSource(value = AccessUser.UserStatus.class, names = "ACTIVE")
-    void tokenOfActiveUserAuthenticates(AccessUser.UserStatus status) {
-        user("alice", status);
-        token("alice");
-        var identity = tokenIdentity();
-        assertFalse(identity.isAnonymous());
-        assertEquals("alice", identity.getPrincipal().getName());
-    }
-
-    @ParameterizedTest
-    @EnumSource(value = AccessUser.UserStatus.class, names = {"INACTIVE", "DELETED"})
-    void tokenOfDisabledUserIsAnonymous(AccessUser.UserStatus status) {
-        user("alice", status);
-        token("alice");
-        assertTrue(tokenIdentity().isAnonymous());
-    }
-
-    @Test
-    void tokenOfUnknownOwnerIsAnonymous() {
-        token("bob");
-        assertTrue(tokenIdentity().isAnonymous());
-    }
-
-    @Test
-    void tokenWithoutOwnerIsAnonymous() {
-        token(null);
-        assertTrue(tokenIdentity().isAnonymous());
     }
 }

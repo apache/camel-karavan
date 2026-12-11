@@ -30,9 +30,8 @@ import java.util.Set;
  * in the session, not against the {@code csrf} cookie. The double-submit (header vs cookie) variant
  * would also accept a token planted by an attacker who controls a sibling subdomain.
  * <p>
- * Requests without a {@code sessionId} cookie are left alone: they are either unauthenticated (the
- * auth layer rejects them) or authenticated by a bearer/API-key token, which a browser never sends
- * on its own and which is consequently not forgeable.
+ * Requests without a {@code sessionId} cookie are left alone: they are unauthenticated and the auth
+ * layer rejects them.
  */
 @Provider
 @ApplicationScoped

@@ -1,4 +1,4 @@
-import {AccessPassword, AccessRole, AccessToken, AccessUser, GenerateTokenRequest, GenerateTokenResponse, SessionInfo} from "@models/AccessModels";
+import {AccessPassword, AccessRole, AccessUser, SessionInfo} from "@models/AccessModels";
 import {ErrorEventBus} from "@bus/ErrorEventBus";
 import {AuthApi} from "./auth/AuthApi";
 import {AxiosResponse} from "axios";
@@ -57,16 +57,6 @@ export class AccessApi {
         }
     }
 
-    static async getTokens(): Promise<AccessToken[]> {
-        try {
-            const res = await instance.get('/ui/access/tokens');
-            return res.status === 200 ? res.data : [];
-        } catch (err) {
-            ErrorEventBus.sendApiError(err);
-            return [];
-        }
-    }
-
     static async postUser(user: AccessUser): Promise<[boolean, AxiosResponse | any]> {
         try {
             const res = await instance.post('/ui/access/users', user);
@@ -107,16 +97,6 @@ export class AccessApi {
         }
     }
 
-    static async deleteToken(hashedToken: string): Promise<boolean> {
-        try {
-            const res = await instance.delete(`/ui/access/tokens/${hashedToken}`);
-            return res.status === 202;
-        } catch (err) {
-            ErrorEventBus.sendApiError(err);
-            return false;
-        }
-    }
-
     static async setUserStatus(user: AccessUser, status: string): Promise<AccessUser | null> {
         try {
             const res = await instance.put(`/ui/access/users/${status}`, user);
@@ -145,17 +125,6 @@ export class AccessApi {
         try {
             const res = await instance.post('/ui/access/roles', role);
             return [res.status === 200 || res.status === 201, role];
-        } catch (err) {
-            ErrorEventBus.sendApiError(err);
-            return [false, err];
-        }
-    }
-
-    static async generateToken(request: GenerateTokenRequest): Promise<[boolean, GenerateTokenResponse | any]> {
-        try {
-            const res = await instance.post('/ui/access/tokens', request);
-            // On success, res.data contains the GenerateTokenResponse (rawToken + metadata)
-            return [res.status === 200 || res.status === 201, res.data];
         } catch (err) {
             ErrorEventBus.sendApiError(err);
             return [false, err];

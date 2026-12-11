@@ -31,7 +31,6 @@ public class AuthService {
     public static final String ROLE_DEVELOPER = "platform-developer";
     public static final String ROLE_USER = "platform-user";
     public static final String ROLE_OPERATOR = "platform-operator";
-    public static final String ROLE_SERVICE_ACCOUNT = "platform-service-account";
 
     public static final String USER_ADMIN = "admin";
     public static final String USER_DEVELOPER = "developer";
@@ -102,7 +101,7 @@ public class AuthService {
     }
 
     /**
-     * An inactive or deleted user has no access at all: no login, no session, no API token.
+     * An inactive or deleted user has no access at all: no login, no session.
      */
     public static boolean isDisabled(AccessUser user) {
         return user.getStatus() == AccessUser.UserStatus.INACTIVE || user.getStatus() == AccessUser.UserStatus.DELETED;

@@ -28,29 +28,6 @@ export class AccessUser {
     }
 }
 
-export interface AccessToken {
-    hashedToken: string;
-    ownerName: string;
-    clientName: string;
-    allowedProjectIds: string[];
-    createdAt: string; // ISO-8601 string, e.g., "2026-06-12T15:46:14Z"
-    expiresAt: string; // ISO-8601 string
-}
-
-export interface GenerateTokenRequest {
-    clientName: string;
-    allowedProjectIds?: string[]; // Optional: if omitted, backend defaults to ["*"]
-    expiresInDays?: number;       // Optional: if omitted, backend defaults to 30
-}
-
-/**
- * The response returned exactly once upon successful token creation.
- */
-export interface GenerateTokenResponse {
-    rawToken: string;       // The plaintext token starting with "tal_". Must be shown to the user immediately.
-    metadata: AccessToken;  // The cache record data to append to the UI tables.
-}
-
 export class AccessRole {
     name: string = '';
     description: string = '';

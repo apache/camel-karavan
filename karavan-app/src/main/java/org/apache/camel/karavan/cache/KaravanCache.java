@@ -58,8 +58,6 @@ public class KaravanCache {
     final Map<String, AccessPassword> passwords = new ConcurrentHashMap<>();
     final Map<String, AccessRole> roles = new ConcurrentHashMap<>();
     final Map<String, AccessSession> sessions = new ConcurrentHashMap<>();
-    // The Key is the SHA-256 Hashed Token. The Value is the Metadata.
-    final Map<String, AccessToken> tokens = new ConcurrentHashMap<>();
 
     final Map<String, Map<String, Instant>> projectActivities = new ConcurrentHashMap<>();
     final Map<String, ActivityUser> usersWorking = new ConcurrentHashMap<>();
@@ -407,9 +405,6 @@ public class KaravanCache {
     public List<AccessRole> getRoles() {
         return new ArrayList<>(roles.values().stream().toList());
     }
-    public List<AccessToken> getTokens() {
-        return new ArrayList<>(tokens.values().stream().toList());
-    }
 
     public void saveUser(AccessUser user, boolean persist) {
         var key = GroupedKey.create(user.getClass().getSimpleName(), DEV, user.username);
@@ -491,31 +486,6 @@ public class KaravanCache {
                 sessions.remove(sessionId);
                 eventBus.send(PERSIST_SESSION, new CacheEvent(sessionId, DELETE, null));
             });
-        }
-    }
-
-    // API Tokens
-    public void saveToken(AccessToken metadata, boolean persist) {
-        var key = GroupedKey.create(AccessToken.class.getSimpleName(), DEV, metadata.hashedToken());
-        tokens.put(key, metadata);
-        if (persist) {
-            eventBus.send(PERSIST_ACCESS, new CacheEvent(key, SAVE, metadata));
-        }
-    }
-
-    public AccessToken getToken(String hashedToken) {
-        var key = GroupedKey.create(AccessToken.class.getSimpleName(), DEV, hashedToken);
-        return tokens.get(key);
-    }
-
-    public void deleteToken(String hashedTokenPartial) {
-        if (hashedTokenPartial.length() == 16) {
-            var partialKey = GroupedKey.create(AccessToken.class.getSimpleName(), DEV, hashedTokenPartial);
-            var key = tokens.keySet().stream().filter(k -> k.startsWith(partialKey)).findFirst().orElse(null);
-            if (key != null) {
-                tokens.remove(key);
-                eventBus.send(PERSIST_SESSION, new CacheEvent(key, DELETE, null));
-            }
         }
     }
 
