@@ -19,7 +19,8 @@ import React, {useState} from 'react';
 import {Button,} from '@patternfly/react-core';
 
 import '@designer/karavan.css';
-import {useProjectStore} from "@stores/ProjectStore";
+import {useFilesStore, useProjectStore} from "@stores/ProjectStore";
+import {KUBERNETES_YAML} from "@models/ProjectModels";
 import {ProcessAutomationIcon, TrashIcon, UploadIcon} from "@patternfly/react-icons";
 import {KaravanApi} from "@api/KaravanApi";
 import {EventBus} from "@designer/utils/EventBus";
@@ -34,6 +35,7 @@ export function DeploymentButtons (props: Props) {
 
     const project = useProjectStore(s => s.project);
     const deployments = useDeploymentStatusesStore((s) => s.deployments);
+    const files = useFilesStore((s) => s.files);
     const [showDeleteConfirmation, setShowDeleteConfirmation] = useState<boolean>(false);
     const [showDeployConfirmation, setShowDeployConfirmation] = useState<boolean>(false);
     const [showRolloutConfirmation, setShowRolloutConfirmation] = useState<boolean>(false);
@@ -106,11 +108,12 @@ export function DeploymentButtons (props: Props) {
     }
 
     const deploymentStatus = deployments.find(d => d.projectId === project?.projectId);
+    const hasManifest = files.some(f => f.projectId === project?.projectId && f.name === KUBERNETES_YAML);
 
     return (
         <div style={{flex: '2', display: 'flex', flexDirection: 'row', justifyContent: 'end', alignItems: 'center', gap: '6px'}}>
             {deploymentStatus !== undefined && <div>{rolloutButton()}</div>}
-            {deploymentStatus === undefined && <div>{deployButton()}</div>}
+            {deploymentStatus === undefined && hasManifest && <div>{deployButton()}</div>}
             {deploymentStatus !== undefined && <div>{deleteButton()}</div>}
             {showDeleteConfirmation &&
                 <ModalConfirmation
