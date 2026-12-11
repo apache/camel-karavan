@@ -135,15 +135,6 @@ public class AuthService {
         return new AccessSession(sessionId, username, csrf, createdAt.toEpochMilli(), Instant.now().plus(SESSION_MAX_AGE, ChronoUnit.SECONDS));
     }
 
-    public void validateSession(String sessionId) throws Exception {
-        var accessSession = karavanCache.getAccessSession(sessionId);
-        if (accessSession == null) {
-            throw new Exception("Invalid session id " + sessionId);
-        } else if (accessSession.getExpiredAt().isBefore(Instant.now())){
-            throw new Exception("Session expired");
-        }
-    }
-
     public void invalidateSession(String sessionId) {
         karavanCache.deleteAccessSession(sessionId);
     }

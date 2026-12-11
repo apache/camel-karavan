@@ -70,12 +70,6 @@ public class CsrfFilter implements ContainerRequestFilter {
             // Unknown or expired session: not authenticated, so there is no authority to forge.
             return;
         }
-        if (karavanCache.getUser(session.getUsername()) == null) {
-            // Builder and devmode containers get a short-lived session of their own (its username is a
-            // project id, not a user) and post to /platform/file with it. No browser holds that cookie,
-            // so those requests cannot be forged and cannot be asked for a token they were never given.
-            return;
-        }
         if (!tokenMatches(session.getCsrfToken(), requestContext.getHeaderString(CSRF_HEADER))) {
             LOGGER.warnf("SECURITY: missing or invalid CSRF token for %s /%s (user %s)",
                     requestContext.getMethod(), path, session.getUsername());

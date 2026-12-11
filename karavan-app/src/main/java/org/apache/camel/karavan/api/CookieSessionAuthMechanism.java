@@ -62,12 +62,14 @@ public class CookieSessionAuthMechanism implements HttpAuthenticationMechanism {
             }
 
             var user = karavanCache.getUser(session.getUsername());
-            if (user == null && karavanCache.getProject(session.getUsername().replace("-builder", "")) == null) {
+            if (user == null) {
+                // Dev mode and builder containers hold a session named after their project, not a user.
+                // It only fetches sources from /platform/internal, which checks it itself: no identity here.
                 return Uni.createFrom().item(builder.build());
-            } else if (user != null && AuthService.isDisabled(user)) {
+            } else if (AuthService.isDisabled(user)) {
                 karavanCache.deleteAccessSession(session.getSessionId());
                 return Uni.createFrom().item(builder.build());
-            } else if (user != null && user.getRoles() != null) {
+            } else if (user.getRoles() != null) {
                 for (String role : user.getRoles()) {
                     builder.addRole(role);
                 }

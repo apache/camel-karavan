@@ -23,7 +23,6 @@ import io.vertx.ext.web.RoutingContext;
 import org.apache.camel.karavan.cache.AccessSession;
 import org.apache.camel.karavan.cache.AccessUser;
 import org.apache.camel.karavan.cache.KaravanCache;
-import org.apache.camel.karavan.cache.ProjectFolder;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullSource;
@@ -66,11 +65,6 @@ public class DisabledUserAuthTest {
             sessions.remove(sessionId);
             deletedSessions.add(sessionId);
         }
-
-        @Override
-        public ProjectFolder getProject(String projectId) {
-            return null;
-        }
     };
 
     private void user(String username, AccessUser.UserStatus status) {
@@ -84,7 +78,7 @@ public class DisabledUserAuthTest {
         return mechanism.authenticate(context(Map.of(), Cookie.cookie("sessionId", SESSION_ID)), null).await().indefinitely();
     }
 
-    private static RoutingContext context(Map<String, String> headers, Cookie cookie) {
+    static RoutingContext context(Map<String, String> headers, Cookie cookie) {
         var request = (HttpServerRequest) Proxy.newProxyInstance(DisabledUserAuthTest.class.getClassLoader(),
                 new Class<?>[]{HttpServerRequest.class}, (proxy, method, args) -> switch (method.getName()) {
                     case "getHeader" -> headers.get((String) args[0]);
