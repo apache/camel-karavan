@@ -9,7 +9,7 @@ on:
     branches: [ main ]
 
 env:
-  TAG: 4.22.3
+  TAG: 4.22.4
 
 jobs:
   build:

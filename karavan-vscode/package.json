@@ -4,7 +4,7 @@
   "displayName": "Karavan",
   "icon": "icons/karavan.png",
   "description": "Integration Toolkit for Apache Camel",
-  "version": "4.22.3",
+  "version": "4.22.4",
   "license": "Apache-2.0",
   "preview": false,
   "bugs": {

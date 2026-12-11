@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.apache.camel.karavan</groupId>
     <artifactId>karavan-devmode</artifactId>
-    <version>4.22.3</version>
+    <version>4.22.4</version>
     
     <properties>
         <compiler-plugin.version>3.14.0</compiler-plugin.version>
