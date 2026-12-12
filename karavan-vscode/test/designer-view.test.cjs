@@ -62,7 +62,7 @@ test("createIntegration explains that a workspace is required instead of opening
         "@karavan-core/model/CamelDefinition": {},
     });
 
-    new DesignerView({}, undefined).createIntegration("plain");
+    new DesignerView({}).createIntegration("plain");
 
     assert.deepEqual(messages, ["Open a folder or workspace before creating a Camel integration."]);
     assert.deepEqual(prompts, []);
@@ -90,11 +90,47 @@ test("createIntegration uses the workspace opened after the extension was activa
         "@karavan-core/model/IntegrationDefinition": {},
         "@karavan-core/model/CamelDefinition": {},
     });
-    const designer = new DesignerView({}, undefined);
+    const designer = new DesignerView({});
     workspace.root = "/tmp/camel-project";
 
     designer.createIntegration("plain");
 
     assert.equal(prompts.length, 1);
     assert.equal(prompts[0].title, "Create Integration");
+});
+
+test("createIntegration from the command palette saves under the active workspace root", async () => {
+    const workspaceRoot = "/tmp/camel-project";
+    const saved = [];
+    const opened = [];
+    const vscode = {
+        commands: {executeCommand: () => {}},
+        window: {
+            showInformationMessage: message => assert.fail(message),
+            showInputBox: () => Promise.resolve("demo"),
+            showQuickPick: () => undefined,
+        },
+    };
+    const utils = {
+        getRoot: () => workspaceRoot,
+        nameFromTitle: (_type, value) => value,
+        fileNameFromName: (_type, name) => `${name}.camel.yaml`,
+        save: (relativePath, yaml) => saved.push({relativePath, yaml}),
+    };
+    const {DesignerView} = loadDesignerView({
+        vscode,
+        "./utils": utils,
+        "./webviewContent": {},
+        "@karavan-core/api/CamelDefinitionYaml": {CamelDefinitionYaml: {integrationToYaml: () => "yaml"}},
+        "@karavan-core/model/IntegrationDefinition": {Integration: {createNew: () => ({})}},
+        "@karavan-core/model/CamelDefinition": {},
+    });
+    const designer = new DesignerView({});
+    designer.openKaravanWebView = (...args) => opened.push(args);
+
+    designer.createIntegration("plain");
+    await new Promise(resolve => setImmediate(resolve));
+
+    assert.deepEqual(saved, [{relativePath: "demo.camel.yaml", yaml: "yaml"}]);
+    assert.equal(opened[0][2], path.join(workspaceRoot, "demo.camel.yaml"));
 });

@@ -27,7 +27,7 @@ const KARAVAN_PANELS: Map<string, WebviewPanel> = new Map<string, WebviewPanel>(
 
 export class DesignerView {
 
-    constructor(private context: ExtensionContext, private rootPath?: string) {
+    constructor(private context: ExtensionContext) {
 
     }
     karavanOpen(fullPath: string, tab?: string) {
@@ -59,7 +59,7 @@ export class DesignerView {
     }
 
     createIntegration(type: 'crd' | 'plain' | 'kamelet', rootPath?: string) {
-        const workspaceRoot = utils.getRoot() ?? this.rootPath;
+        const workspaceRoot = utils.getRoot();
         if (!workspaceRoot) {
             window.showInformationMessage("Open a folder or workspace before creating a Camel integration.");
             return;
@@ -69,15 +69,15 @@ export class DesignerView {
             const kameletTypes = ["sink", "source", "action"];
             window.showQuickPick(kameletTypes, { title: "Select Type", canPickMany: false }).then((kameletType) => {
                 if (kameletType) {
-                    this.inputIntegrationName(type, targetPath, (kameletType as KameletTypes));
+                    this.inputIntegrationName(type, workspaceRoot, targetPath, (kameletType as KameletTypes));
                 }
             })
         } else {
-            this.inputIntegrationName(type, targetPath);
+            this.inputIntegrationName(type, workspaceRoot, targetPath);
         }
     }
 
-    inputIntegrationName(type: 'crd' | 'plain' | 'kamelet', rootPath?: string, kameletType?: KameletTypes) {
+    inputIntegrationName(type: 'crd' | 'plain' | 'kamelet', workspaceRoot: string, targetPath: string, kameletType?: KameletTypes) {
         window
             .showInputBox({
                 title: type === 'kamelet' ? 'Create Kamelet' : "Create Integration",
@@ -92,12 +92,6 @@ export class DesignerView {
                 }
             }).then(value => {
                 if (value) {
-                    const workspaceRoot = utils.getRoot() ?? this.rootPath;
-                    if (!workspaceRoot) {
-                        window.showInformationMessage("Open a folder or workspace before creating a Camel integration.");
-                        return;
-                    }
-                    const targetPath = rootPath ?? workspaceRoot;
                     const name = utils.nameFromTitle(type, value, kameletType);
                     const filename = utils.fileNameFromName(type, name, kameletType);
                     const i: Integration = Integration.createNew(name, type);
@@ -106,7 +100,7 @@ export class DesignerView {
                     }
                     i.type = type;
                     const yaml = CamelDefinitionYaml.integrationToYaml(i);
-                    const relativePath = path.relative(workspaceRoot, targetPath) + path.sep + filename;
+                    const relativePath = path.join(path.relative(workspaceRoot, targetPath), filename);
                     const fullPath = path.join(targetPath, filename);
                     utils.save(relativePath, yaml);
                     this.openKaravanWebView(filename, filename, fullPath, yaml);
