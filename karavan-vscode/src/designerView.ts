@@ -27,7 +27,7 @@ const KARAVAN_PANELS: Map<string, WebviewPanel> = new Map<string, WebviewPanel>(
 
 export class DesignerView {
 
-    constructor(private context: ExtensionContext, private rootPath?: string) {
+    constructor(private context: ExtensionContext) {
 
     }
     karavanOpen(fullPath: string, tab?: string) {
@@ -59,19 +59,25 @@ export class DesignerView {
     }
 
     createIntegration(type: 'crd' | 'plain' | 'kamelet', rootPath?: string) {
+        const workspaceRoot = utils.getRoot();
+        if (!workspaceRoot) {
+            window.showInformationMessage("Open a folder or workspace before creating a Camel integration.");
+            return;
+        }
+        const targetPath = rootPath ?? workspaceRoot;
         if (type === 'kamelet') {
             const kameletTypes = ["sink", "source", "action"];
             window.showQuickPick(kameletTypes, { title: "Select Type", canPickMany: false }).then((kameletType) => {
                 if (kameletType) {
-                    this.inputIntegrationName(type, rootPath, (kameletType as KameletTypes));
+                    this.inputIntegrationName(type, workspaceRoot, targetPath, (kameletType as KameletTypes));
                 }
             })
         } else {
-            this.inputIntegrationName(type, rootPath);
+            this.inputIntegrationName(type, workspaceRoot, targetPath);
         }
     }
 
-    inputIntegrationName(type: 'crd' | 'plain' | 'kamelet', rootPath?: string, kameletType?: KameletTypes) {
+    inputIntegrationName(type: 'crd' | 'plain' | 'kamelet', workspaceRoot: string, targetPath: string, kameletType?: KameletTypes) {
         window
             .showInputBox({
                 title: type === 'kamelet' ? 'Create Kamelet' : "Create Integration",
@@ -94,8 +100,8 @@ export class DesignerView {
                     }
                     i.type = type;
                     const yaml = CamelDefinitionYaml.integrationToYaml(i);
-                    const relativePath = (this.rootPath ? rootPath?.replace(this.rootPath, "") : rootPath) + path.sep + filename;
-                    const fullPath = (rootPath ? rootPath : this.rootPath) + path.sep + filename;
+                    const relativePath = path.join(path.relative(workspaceRoot, targetPath), filename);
+                    const fullPath = path.join(targetPath, filename);
                     utils.save(relativePath, yaml);
                     this.openKaravanWebView(filename, filename, fullPath, yaml);
                     commands.executeCommand('integrations.refresh');

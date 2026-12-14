@@ -33,7 +33,7 @@ export function activate(context: ExtensionContext) {
         ? workspace.workspaceFolders[0].uri.fsPath : undefined;
 
     // Register views    
-    const designer = new DesignerView(context, rootPath);
+    const designer = new DesignerView(context);
 
     const integrationView = new IntegrationView(designer, rootPath);
     context.subscriptions.push(window.registerTreeDataProvider('integrations', integrationView));

@@ -672,6 +672,7 @@
     "webpack": "cross-env NODE_ENV=development node --max-old-space-size=8192 ./node_modules/webpack/bin/webpack.js --progress",
     "typecheck": "tsc -p . --noEmit",
     "test-compile": "tsc -p . --noEmit",
+    "test:designer-view": "node --test test/designer-view.test.cjs",
     "test-watch": "tsc -p . --noEmit --watch",
     "pretest": "npm run test-compile && npm run lint",
     "lint": "eslint src webview",
