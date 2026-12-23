@@ -154,7 +154,7 @@ public class KubernetesService {
         return labels;
     }
 
-    private Pod getBuilderPod(String name, Map<String, String> labels, String configFragment, boolean hasDockerConfigSecret, Map<String, String> envVars) {
+    Pod getBuilderPod(String name, Map<String, String> labels, String configFragment, boolean hasDockerConfigSecret, Map<String, String> envVars) {
         ObjectMeta meta = new ObjectMetaBuilder()
                 .withName(name)
                 .withLabels(labels)
@@ -185,6 +185,7 @@ public class KubernetesService {
                 .withImagePullPolicy(devmodeImagePullPolicy.orElse("IfNotPresent"))
                 .withEnv(pod.getSpec().getContainers().getFirst().getEnv())
                 .withVolumeMounts(volumeMounts)
+                .withSecurityContext(pod.getSpec().getContainers().getFirst().getSecurityContext())
                 .build();
 
         List<Volume> volumes = new ArrayList<>();
@@ -211,6 +212,7 @@ public class KubernetesService {
                 .withRestartPolicy("Never")
                 .withServiceAccount(builderServiceAccount)
                 .withVolumes(volumes)
+                .withSecurityContext(pod.getSpec().getSecurityContext())
                 .build();
 
         return new PodBuilder()
@@ -475,7 +477,7 @@ public class KubernetesService {
                 .build();
     }
 
-    private Pod getDevModePod(String name, Boolean verbose, Boolean compile, Map<String, String> labels, String projectDevmodeImage, String deploymentFragment, Map<String, String> envVars) {
+    Pod getDevModePod(String name, Boolean verbose, Boolean compile, Map<String, String> labels, String projectDevmodeImage, String deploymentFragment, Map<String, String> envVars) {
 
         Deployment deployment = Serialization.unmarshal(deploymentFragment, Deployment.class);
         PodSpec podSpec = null;
@@ -487,6 +489,10 @@ public class KubernetesService {
         List<VolumeMount> volumeMounts = new ArrayList<>();
         try {
             volumeMounts = podSpec.getContainers().getFirst().getVolumeMounts();
+        } catch (Exception ignored) {}
+        SecurityContext securityContext = null;
+        try {
+            securityContext = podSpec.getContainers().getFirst().getSecurityContext();
         } catch (Exception ignored) {}
 
         ResourceRequirements resources = getResourceRequirements(podSpec);
@@ -525,6 +531,7 @@ public class KubernetesService {
                 .withImagePullPolicy(devmodeImagePullPolicy.orElse("IfNotPresent"))
                 .withEnv(environmentVariables)
                 .withVolumeMounts(volumeMounts)
+                .withSecurityContext(securityContext)
                 .build();
 
         podSpec.setTerminationGracePeriodSeconds(0L);
