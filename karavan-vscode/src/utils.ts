@@ -77,16 +77,20 @@ export async function readKamelets(context: ExtensionContext) {
 }
 
 export async function getLocalKameletsDirectory(): Promise<string | undefined> {
-    const source = workspace.getConfiguration().get<string>("camel.localKameletDir")?.trim();
+    const configuration = workspace.getConfiguration();
+    if (!configuration.get<boolean>("Karavan.kameletsPathForJBang", true)) {
+        return undefined;
+    }
+    const source = configuration.get<string>("Karavan.kameletsPath")?.trim();
     if (!source) {
         return undefined;
     }
     if (/^https?:\/\//i.test(source)) {
-        throw new Error("camel.localKameletDir must point to a local directory, not a URL");
+        throw new Error("Karavan.kameletsPath must point to a local directory, not a URL");
     }
     const fileStat = await stat(path.resolve(source));
     if (!(fileStat.type & FileType.Directory)) {
-        throw new Error("camel.localKameletDir must point to a directory, not a file");
+        throw new Error("Karavan.kameletsPath must point to a directory, not a file");
     }
     return source;
 }

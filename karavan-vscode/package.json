@@ -111,17 +111,17 @@
           "scope": "machine",
           "order": 60
         },
-        "camel.localKameletDir": {
-          "type": "string",
-          "default": "",
-          "description": "Local Kamelet directory for Camel JBang run/export (--local-kamelet-dir). Does not affect the editor catalog.",
-          "scope": "machine",
-          "order": 64
-        },
         "Karavan.kameletsPath": {
           "type": "string",
           "default": "",
-          "description": "Custom Kamelets directory for the editor only. Does not affect Camel JBang run/export.",
+          "description": "Custom Kamelets directory for the editor and, when Karavan.kameletsPathForJBang is enabled, Camel JBang run/export.",
+          "scope": "machine",
+          "order": 65
+        },
+        "Karavan.kameletsPathForJBang": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pass Karavan.kameletsPath to Camel JBang run/export as --local-kamelet-dir. Disable when runtime Kamelets are supplied by JAR dependencies.",
           "scope": "machine",
           "order": 65
         },

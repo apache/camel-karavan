@@ -35,7 +35,7 @@ const vscode = {
     Uri: {file: fullPath => ({fsPath: fullPath})},
     ThemeIcon: class {},
     workspace: {
-        getConfiguration: () => ({get: key => settings[key]}),
+        getConfiguration: () => ({get: (key, defaultValue) => settings[key] ?? defaultValue}),
         fs: {
             stat: async uri => {
                 if (directories.has(uri.fsPath)) return {type: 2};
@@ -43,6 +43,9 @@ const vscode = {
                 throw new Error("File not found");
             },
             readFile: async uri => Buffer.from(files.get(uri.fsPath)),
+            readDirectory: async uri => [...files.keys()]
+                .filter(filename => path.dirname(filename) === uri.fsPath)
+                .map(filename => [path.basename(filename), 1]),
         },
     },
     window: {
@@ -95,36 +98,60 @@ beforeEach(() => {
     commands = [];
 });
 
-test("editor sources never affect Camel JBang run/export", async () => {
-    for (const source of [path.resolve("custom"), path.resolve("catalog.yaml"), "http://example.invalid/catalog", "https://example.invalid/catalog", ""]) {
+test("disabling the toggle omits the editor path from run, export, runtime run and deploy", async () => {
+    const directory = path.resolve("custom");
+    directories.add(directory);
+    settings["Karavan.kameletsPathForJBang"] = false;
+    for (const source of [directory, path.resolve("missing"), path.resolve("catalog.yaml"), "http://example.invalid/catalog", "https://example.invalid/catalog", ""]) {
         settings["Karavan.kameletsPath"] = source;
+        commands = [];
         const command = await jbang.createExportCommand("export", "camel-main");
         await jbang.camelJbangRun();
-        for (const actual of [command, commands.at(-1)]) {
+        await exec.runWithRuntime("project", true);
+        exec.camelDeploy("project");
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(commands.length, 3);
+        for (const actual of [command, ...commands]) {
             assert.equal(actual.includes("--local-kamelet-dir="), false);
         }
     }
     assert.deepEqual(errors, []);
 });
 
-test("the runtime directory is trimmed, quoted and does not change the editor catalog", async () => {
+test("the shared directory is trimmed and quoted with the default or explicitly enabled toggle", async () => {
     const directory = path.resolve("runtime kamelets");
     directories.add(directory);
-    settings["camel.localKameletDir"] = ` ${directory} `;
-    assert.deepEqual((await utils.readKamelets(context)).map(document => yaml.load(document)), [yaml.load(kamelet)]);
-    const command = await jbang.createExportCommand("export", "camel-main");
-    await jbang.camelJbangRun();
-    await exec.runWithRuntime("project", true);
-    for (const actual of [command, ...commands]) {
-        assert.ok(actual.includes(`--local-kamelet-dir="${directory}"`));
+    settings["Karavan.kameletsPath"] = ` ${directory} `;
+    for (const enabled of [undefined, true]) {
+        settings["Karavan.kameletsPathForJBang"] = enabled;
+        commands = [];
+        const command = await jbang.createExportCommand("export", "camel-main");
+        await jbang.camelJbangRun();
+        await exec.runWithRuntime("project", true);
+        for (const actual of [command, ...commands]) {
+            assert.ok(actual.includes(`--local-kamelet-dir="${directory}"`));
+        }
+        assert.match(commands.at(-1), /&& mvn clean compile quarkus:dev -f project$/);
     }
-    assert.match(commands.at(-1), /&& mvn clean compile quarkus:dev -f project$/);
     assert.deepEqual(errors, []);
 });
 
-test("unset and whitespace-only runtime settings omit the option", async () => {
+test("the toggle does not change the editor catalog", async () => {
+    const directory = path.resolve("editor kamelets");
+    const customKamelet = "kind: Kamelet\nmetadata:\n  name: custom\n";
+    directories.add(directory);
+    files.set(path.join(directory, "custom.kamelet.yaml"), customKamelet);
+    settings["Karavan.kameletsPath"] = directory;
+    for (const enabled of [undefined, true, false]) {
+        settings["Karavan.kameletsPathForJBang"] = enabled;
+        assert.deepEqual((await utils.readKamelets(context)).map(document => yaml.load(document)),
+            [yaml.load(kamelet), yaml.load(customKamelet)]);
+    }
+});
+
+test("unset and whitespace-only shared paths omit the option", async () => {
     for (const value of [undefined, "", "   "]) {
-        settings["camel.localKameletDir"] = value;
+        settings["Karavan.kameletsPath"] = value;
         assert.equal(await utils.getLocalKameletsDirectory(), undefined);
         assert.equal((await jbang.createExportCommand("export", "camel-main")).includes("--local-kamelet-dir"), false);
         await jbang.camelJbangRun();
@@ -136,7 +163,7 @@ test("files, URLs and missing directories prevent run and export", async () => {
     const file = path.resolve("catalog.yaml");
     files.set(file, kamelet);
     for (const value of [file, "http://example.invalid/catalog", "https://example.invalid/catalog", path.resolve("missing")]) {
-        settings["camel.localKameletDir"] = value;
+        settings["Karavan.kameletsPath"] = value;
         await assert.rejects(jbang.createExportCommand("export", "camel-main"), /must point to a (local )?directory|File not found/);
         await jbang.camelJbangRun();
         await exec.runWithRuntime("project");
@@ -148,7 +175,7 @@ test("files, URLs and missing directories prevent run and export", async () => {
 });
 
 test("deploy awaits directory validation and reports errors without starting a terminal", async () => {
-    settings["camel.localKameletDir"] = path.resolve("missing");
+    settings["Karavan.kameletsPath"] = path.resolve("missing");
     exec.camelDeploy("project");
     await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(commands, []);
@@ -158,7 +185,7 @@ test("deploy awaits directory validation and reports errors without starting a t
 test("deploy includes the validated runtime directory and deployment command", async () => {
     const directory = path.resolve("runtime kamelets");
     directories.add(directory);
-    settings["camel.localKameletDir"] = directory;
+    settings["Karavan.kameletsPath"] = directory;
     settings["Karavan.quarkusKubernetesDeploy"] = "mvn clean package";
     exec.camelDeploy("project");
     await new Promise(resolve => setImmediate(resolve));

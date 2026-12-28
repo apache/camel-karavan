@@ -68,22 +68,41 @@ Build-in catalogues:
 The **Camel version** extension setting controls the version passed to Camel JBang.
 Leave it empty to omit `-Dcamel.jbang.version` and let Camel JBang select its default version.
 
-## Runtime Kamelets directory
+## Custom Kamelets
 
-Set **Camel: Local Kamelet Dir** (`camel.localKameletDir`) to pass
-`--local-kamelet-dir` to Camel JBang run/export (including runtime run and deploy):
+Set `Karavan.kameletsPath` to a custom Kamelets directory for the editor.
+By default, the same directory is also passed as `--local-kamelet-dir` to
+Camel JBang run/export (including runtime run and deploy):
 
 ```json
 {
-  "camel.localKameletDir": "C:\\camel\\runtime-kamelets"
+  "Karavan.kameletsPath": "C:\\camel\\custom-kamelets"
 }
 ```
 
-This must be an existing local directory, not a YAML file or URL. Leave it empty
-to omit the JBang option. It does not affect the editor's Kamelet catalog.
-`Karavan.kameletsPath` is now editor-only and is never passed to Camel JBang.
-If you previously used `Karavan.kameletsPath` for runtime Kamelets, also set
-`camel.localKameletDir` to that directory.
+The directory is validated before running JBang and quoted to support spaces.
+It must be an existing local directory, not a YAML file or URL; invalid paths
+report an error instead of starting the command. Leave it empty to omit the option.
+
+For Kamelets shipped in a JAR, add the dependency in the project's
+`application.properties`:
+
+```properties
+camel.jbang.dependencies=com.example:my-kamelets:1.0.0
+```
+
+Set `Karavan.kameletsPathForJBang` to `false` to avoid loading the same Kamelets
+from both the JAR and the local directory:
+
+```json
+{
+  "Karavan.kameletsPath": "C:\\camel\\custom-kamelets",
+  "Karavan.kameletsPathForJBang": false
+}
+```
+
+With this setting disabled, `Karavan.kameletsPath` is used by the editor only.
+The toggle defaults to `true` so existing directory-based setups keep working.
 
 ## Run integration locally
 * Run in UI: click `Run` button 
